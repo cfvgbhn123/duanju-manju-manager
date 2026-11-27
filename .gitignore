@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.test-build/
+.smoke-data/
+*.log
+.cache/
+package.original.json
+
+# Local creation output and secrets
+output/
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "yingce-local": {
+      "cwd": ".",
+      "command": "node",
+      "args": ["./scripts/server.mjs"]
+    }
+  }
+}

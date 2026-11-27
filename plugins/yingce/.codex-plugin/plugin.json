@@ -1,0 +1,21 @@
+{
+  "name": "yingce",
+  "version": "0.1.0",
+  "description": "Connect Codex to a running Yingce creative studio on your computer.",
+  "author": {
+    "name": "Yingce Studio"
+  },
+  "license": "MIT",
+  "keywords": ["yingce", "creative studio", "local automation"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "映册",
+    "shortDescription": "连接本机映册创作工作台",
+    "longDescription": "读取和管理本机映册项目、剧情、分镜、提示词与素材。需要先启动映册桌面应用。",
+    "developerName": "Yingce Studio",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["查看我的映册项目", "帮我整理映册中的剧情和分镜"]
+  },
+  "mcpServers": "./.mcp.json"
+}

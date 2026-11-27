@@ -1,0 +1,53 @@
+{
+  "name": "ai-video",
+  "version": "0.1.1",
+  "productName": "映册 AI 创作工作台",
+  "description": "本地 AI 短剧与漫画创作工作台",
+  "private": true,
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "dev": "node scripts/dev.mjs",
+    "build": "vue-tsc --noEmit && vite build && node scripts/build-main.mjs",
+    "test": "node scripts/test.mjs",
+    "smoke": "electron . --smoke-test",
+    "dist:msi": "node scripts/prepare-electron.mjs && yarn build && electron-builder --win msi --x64 --publish never"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "pinia": "^3.0.1",
+    "drizzle-orm": "^0.44.0",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "electron": "^44.4.4",
+    "@types/node": "^22.15.0",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vue-tsc": "^2.2.10",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.yingce.studio",
+    "productName": "映册 AI 创作工作台",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "files": ["index.js", "dist/**/*", "dist-electron/**/*", "package.json"],
+    "directories": {"output": "release", "buildResources": "build"},
+    "win": {"icon": "build/icon.ico", "signAndEditExecutable": false, "target": [{"target": "msi", "arch": ["x64"]}]},
+    "msi": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "映册 AI 创作工作台",
+      "artifactName": "YingCeStudio-Setup-${version}.${ext}",
+      "runAfterFinish": true,
+      "upgradeCode": "{44D1A952-B5AB-42DD-AF23-7863E03D4425}"
+    }
+  }
+}
